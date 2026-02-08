@@ -1,7 +1,14 @@
 "use client";
 
 import type { IconButtonProps, SpanProps } from "@chakra-ui/react";
-import { ClientOnly, IconButton, Skeleton, Span } from "@chakra-ui/react";
+import {
+  ClientOnly,
+  HStack,
+  IconButton,
+  Skeleton,
+  Span,
+  Switch,
+} from "@chakra-ui/react";
 import { ThemeProvider, useTheme } from "next-themes";
 import type { ThemeProviderProps } from "next-themes";
 import * as React from "react";
@@ -43,7 +50,15 @@ export function useColorModeValue<T>(light: T, dark: T) {
 
 export function ColorModeIcon() {
   const { colorMode } = useColorMode();
-  return colorMode === "dark" ? <LuMoon /> : <LuSun />;
+  return colorMode === "dark" ? (
+    <>
+      <LuMoon /> Dark
+    </>
+  ) : (
+    <>
+      <LuSun /> Light
+    </>
+  );
 }
 
 interface ColorModeButtonProps extends Omit<IconButtonProps, "aria-label"> {}
