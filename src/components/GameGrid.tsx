@@ -17,13 +17,14 @@ const GameGrid = () => {
 
   useEffect(() => {
     apiClient
-      .get<FeatchedGamesResult>("games")
+      .get<FeatchedGamesResult>("xgames")
       .then((res) => setGames(res.data.results))
       .catch((err) => setError(err.message));
-  });
+  }, []);
 
   return (
     <>
+      {error && <p>{error}</p>}
       <ul>
         {games.map((game) => (
           <li key={game.id}>{game.name}</li>
