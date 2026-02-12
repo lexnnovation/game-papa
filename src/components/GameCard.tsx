@@ -2,6 +2,7 @@ import type { Game } from "@/hooks/useGames";
 import { Card, Heading, HStack, Image, Text } from "@chakra-ui/react";
 import PlatformIcon from "./PlatformIcon";
 import CriticScore from "./CriticScore";
+import CroppedimageUrl from "@/services/image-url";
 
 interface Props {
   game: Game;
@@ -9,7 +10,7 @@ interface Props {
 const GameCard = ({ game }: Props) => {
   return (
     <Card.Root borderRadius={20} overflow='hidden'>
-      <Image src={game.background_image} />
+      <Image src={CroppedimageUrl(game.background_image)} />
       <Card.Body>
         <Heading fontSize='lg'>{game.name}</Heading>
         <HStack justifyContent='space-between'>
