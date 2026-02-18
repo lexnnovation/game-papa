@@ -1,6 +1,6 @@
 import useGenres from "@/hooks/useGenres";
 import CroppedimageUrl from "@/services/image-url";
-import { Box, HStack, Image, Spinner, Stack, Text } from "@chakra-ui/react";
+import { Box, Button, HStack, Image, Spinner, Stack } from "@chakra-ui/react";
 
 const GenreList = () => {
   const { data, isLoading, error } = useGenres();
@@ -13,9 +13,9 @@ const GenreList = () => {
         </Box>
       )}
       <Box textAlign='center'>{isLoading && <Spinner size='lg' />}</Box>
-      <Stack as={"ul"} gap={"10px"}>
+      <Stack as={"ul"} gap={5}>
         {data.map((genre) => (
-          <Box as={"li"} key={genre.id} paddingY={"10px"}>
+          <Box as={"li"} key={genre.id}>
             <HStack>
               <Image
                 boxSize={"35px"}
@@ -23,7 +23,14 @@ const GenreList = () => {
                 src={CroppedimageUrl(genre.image_background)}
                 alt={genre.name}
               />
-              <Text fontSize={"md"}>{genre.name}</Text>
+              <Button
+                onClick={() => console.log(genre)}
+                variant='plain'
+                fontSize={"lg"}
+                _hover={{ textDecoration: "underline" }}
+              >
+                {genre.name}
+              </Button>
             </HStack>
           </Box>
         ))}
