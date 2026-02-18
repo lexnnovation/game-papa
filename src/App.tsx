@@ -10,12 +10,20 @@ function App() {
         base: `"nav" "main" "foot"`,
         lg: `"nav nav" "aside main" "foot foot"`,
       }}
+      templateColumns={{
+        base: "1fr",
+        lg: "15% 1fr",
+      }}
     >
       <GridItem area={"nav"}>
         <NavBar />
       </GridItem>
 
-      <GridItem area={"aside"} display={{ base: "none", lg: "block" }}>
+      <GridItem
+        area={"aside"}
+        paddingX={5}
+        display={{ base: "none", lg: "block" }}
+      >
         <GenreList />
       </GridItem>
 

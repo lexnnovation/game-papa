@@ -1,5 +1,3 @@
-import apiClient from "@/services/api-client";
-import { useState, useEffect } from "react";
 import useData from "./useData";
 
 export interface Platform {
