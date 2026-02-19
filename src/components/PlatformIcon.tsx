@@ -31,13 +31,17 @@ const PlatformIcon = ({ platforms }: Props) => {
 
   return (
     <HStack gap={1} marginY={1}>
-      {platforms.map((platform) => (
-        <Icon
-          key={platform.id}
-          as={IconMap[platform.slug]}
-          color={"gray.500"}
-        />
-      ))}
+      {platforms.map((platform) => {
+        const PlatformIconComponent = IconMap[platform.slug];
+        if (!PlatformIconComponent) return null; // skip unknown platforms
+        return (
+          <Icon
+            key={platform.id}
+            as={IconMap[platform.slug]}
+            color={"gray.500"}
+          />
+        );
+      })}
     </HStack>
   );
 };

@@ -1,8 +1,13 @@
+import type { Genre } from "@/hooks/useGenres";
 import useGenres from "@/hooks/useGenres";
 import CroppedimageUrl from "@/services/image-url";
 import { Box, Button, HStack, Image, Spinner, Stack } from "@chakra-ui/react";
 
-const GenreList = () => {
+interface Props {
+  onSelectGenre: (genre: Genre) => void;
+}
+
+const GenreList = ({ onSelectGenre }: Props) => {
   const { data, isLoading, error } = useGenres();
 
   return (
@@ -24,7 +29,7 @@ const GenreList = () => {
                 alt={genre.name}
               />
               <Button
-                onClick={() => console.log(genre)}
+                onClick={() => onSelectGenre(genre)}
                 variant='plain'
                 fontSize={"lg"}
                 _hover={{ textDecoration: "underline" }}
