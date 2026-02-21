@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import type { Genre } from "@/hooks/useGenres";
 import GenreList from "./GenreList";
 import useGenres from "@/hooks/useGenres";
-import { Spinner } from "@chakra-ui/react";
 
 interface Props {
   onGenreSelected: (genre: Genre | null) => void;
