@@ -1,6 +1,5 @@
 import { Input, InputGroup } from "@chakra-ui/react";
-import { BiSearchAlt, BiSolidSearch } from "react-icons/bi";
-import { BsSearch, BsSearchHeart } from "react-icons/bs";
+import { BiSearchAlt } from "react-icons/bi";
 
 const SearchGames = () => {
   return (
