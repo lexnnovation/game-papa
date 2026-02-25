@@ -21,6 +21,7 @@ const PlatformSelector = ({ onselectedPlatform, selectedPlatform }: Props) => {
               outline: "none",
               boxShadow: "0 0 0 2px",
             }}
+            borderRadius={10}
           >
             {selectedPlatform?.name ?? "All Platforms"} <BsChevronDown />
           </Button>
