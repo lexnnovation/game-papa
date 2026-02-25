@@ -7,11 +7,13 @@ import UrlNavigation from "./components/UrlNavigation";
 import PlatformSelector from "./components/PlatformSelector";
 import type { Platform } from "./hooks/useGames";
 
+export interface GameQuery {
+  genre: Genre | null;
+  platform: Platform | null;
+}
+
 function App() {
-  const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
-  const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(
-    null,
-  );
+  const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
 
   return (
     <Grid
@@ -27,24 +29,24 @@ function App() {
       <GridItem area={"nav"}>
         <NavBar />.
       </GridItem>
-
       <GridItem
         area={"aside"}
         paddingX={5}
         display={{ base: "none", lg: "block" }}
       >
-        <UrlNavigation onGenreSelected={setSelectedGenre} />
+        <UrlNavigation
+          onGenreSelected={(genre) => setGameQuery({ ...gameQuery, genre })}
+        />
       </GridItem>
 
       <GridItem area={"main"}>
         <PlatformSelector
-          onselectedPlatform={(platform) => setSelectedPlatform(platform)}
-          selectedPlatform={selectedPlatform}
+          onselectedPlatform={(platform) =>
+            setGameQuery({ ...gameQuery, platform })
+          }
+          selectedPlatform={gameQuery.platform}
         />
-        <GameGrid
-          selectedGenre={selectedGenre}
-          selectedPlatform={selectedPlatform}
-        />
+        <GameGrid gameQuery={gameQuery} />
       </GridItem>
 
       <GridItem area={"foot"}>Foot</GridItem>
