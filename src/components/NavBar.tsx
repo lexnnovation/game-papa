@@ -3,11 +3,14 @@ import logo from "../assets/game-papa-logo.png";
 import { ColorModeButton } from "@/components/ui/color-mode";
 import SearchGames from "./SearchGames";
 
-const NavBar = () => {
+interface Props {
+  onSearch: (searchText: string) => void;
+}
+const NavBar = ({ onSearch }: Props) => {
   return (
-    <HStack padding={3}>
+    <HStack padding={3} gap={30} justifyContent={"space-between"}>
       <Image src={logo} boxSize='60px' />
-      <SearchGames />
+      <SearchGames onSearch={onSearch} />
       <ColorModeButton px={6} />
     </HStack>
   );
