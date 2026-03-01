@@ -1,11 +1,18 @@
-import useData from "./useData";
+// import useData from "./useData";
+import platforms from "@/data/platforms";
 
-interface Platform {
+export interface Platform {
   id: number;
   name: string;
   slug: string;
 }
 
-const usePlatforms = () => useData<Platform>("/platforms/lists/parents");
+const usePlatforms = () => {
+  // // Fetces genres dynamically from API
+  //   useData<Platform>("/platforms/lists/parents");
+
+  // Fetces genres from static object in data/genre.ts file
+  return { data: platforms, error: null } as const;
+};
 
 export default usePlatforms;
