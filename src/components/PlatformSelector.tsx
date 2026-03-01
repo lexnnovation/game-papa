@@ -16,7 +16,6 @@ const PlatformSelector = ({ onselectedPlatform, selectedPlatform }: Props) => {
       <Menu.Root>
         <Menu.Trigger asChild>
           <Button
-            marginX={5}
             _focusVisible={{
               outline: "none",
               boxShadow: "0 0 0 2px",
