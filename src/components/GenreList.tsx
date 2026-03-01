@@ -2,6 +2,7 @@ import type { Genre } from "@/hooks/useGenres";
 import useGenres from "@/hooks/useGenres";
 import CroppedimageUrl from "@/services/image-url";
 import { Box, Button, HStack, Image, Spinner, Stack } from "@chakra-ui/react";
+import logo from "../assets/game-papa-logo.png";
 
 interface Props {
   onSelectGenre: (genre: Genre | null) => void;
@@ -19,38 +20,56 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
         </Box>
       )}
       <Box textAlign='center'>{isLoading && <Spinner size='lg' />}</Box>
+      <Stack as={"ul"} gap={5} marginTop={10}>
+        <Box mb={5}>
+          <HStack minW={0}>
+            <Image
+              boxSize={"35px"}
+              borderRadius={8}
+              src={logo}
+              alt={"Game Papa Logo"}
+            />
+            <Button
+              onClick={() => onSelectGenre(null)} // Pass null to indicate "All Genres"
+              variant='ghost'
+              fontSize={"lg"}
+              fontWeight={selectedGenre === null ? "bold" : "normal"}
+              color={selectedGenre === null ? "white:500" : "gray.500"}
+              minW={0}
+              flex='1'
+              textAlign='left'
+              justifyContent='flex-start'
+            >
+              All Genres
+            </Button>
+          </HStack>
+        </Box>
+      </Stack>
 
-      <Box mb={5}>
-        <Button
-          onClick={() => onSelectGenre(null)} // Pass null to indicate "All Genres"
-          variant='plain'
-          fontSize={"lg"}
-          fontWeight={selectedGenre === null ? "bold" : "normal"}
-          color={selectedGenre === null ? "white.500" : "gray.500"}
-          _hover={{ textDecoration: "underline" }}
-        >
-          All Genres
-        </Button>
-      </Box>
-      <Stack as={"ul"} gap={5}>
+      <Stack as={"ul"} gap={2}>
         {data.map((genre) => (
           <Box as={"li"} key={genre.id}>
-            <HStack>
+            <HStack minW={0}>
               <Image
-                boxSize={"35px"}
+                boxSize={"32px"}
                 borderRadius={8}
                 src={CroppedimageUrl(genre.image_background)}
                 alt={genre.name}
               />
               <Button
                 onClick={() => onSelectGenre(genre)}
-                variant='plain'
+                variant='ghost'
+                whiteSpace='normal'
                 fontSize={"lg"}
-                _hover={{ textDecoration: "underline" }}
                 fontWeight={genre.id === selectedGenre?.id ? "bold" : "normal"}
                 color={
-                  genre.id === selectedGenre?.id ? "white.500" : "gray.500"
+                  genre.id === selectedGenre?.id ? "white:500" : "gray.500"
                 }
+                minW={0}
+                flex='1'
+                textAlign='left'
+                justifyContent='flex-start'
+                objectFit='cover'
               >
                 {genre.name}
               </Button>
