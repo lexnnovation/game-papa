@@ -32,7 +32,7 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
             <Button
               onClick={() => onSelectGenre(null)} // Pass null to indicate "All Genres"
               variant='ghost'
-              fontSize={"lg"}
+              fontSize={"xl"}
               fontWeight={selectedGenre === null ? "bold" : "normal"}
               color={selectedGenre === null ? "white:500" : "gray.500"}
               minW={0}
